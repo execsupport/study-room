@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完コピ道場 — Sales Reel 超分析</title>
+<style>
+  :root{--ink:#111;--red:#D63B2F;--gray:#8A8A8A;--soft:#B9B9B9;--bg:#FFFFFF;--chip:#FBEAE8;--gold:#C9A961;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Helvetica Neue",Inter,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:36px 24px 100px;}
+  .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700;}
+  h1{font-size:24px;margin:6px 0 4px;}
+  .lead{font-size:13px;color:#666;max-width:700px;line-height:1.7;}
+  header{padding-bottom:18px;border-bottom:2px solid var(--red);margin-bottom:14px;}
+  .metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .metrics span{font-size:11.5px;background:#F5F5F3;border-radius:999px;padding:4px 12px;color:#555;}
+  .playerbar{position:sticky;top:0;background:rgba(255,255,255,.97);z-index:20;padding:10px 0;border-bottom:1px solid #EEE;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .playerbar audio{flex:1;min-width:240px;height:36px;}
+  .playerbar label{font-size:12px;color:#555;display:flex;align-items:center;gap:5px;}
+  .playerbar select{font-family:inherit;font-size:12px;padding:3px 6px;border:1px solid #DDD;border-radius:8px;}
+
+  /* line block */
+  .line{position:relative;padding:44px 8px 30px;border-bottom:1px solid #F2F0EC;}
+  .line svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
+  .lwords{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.42em;row-gap:52px;line-height:1;}
+  .word{position:relative;display:inline-block;text-align:center;}
+  .w{font-size:30px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;}
+  .st2 .w{font-size:36px;font-weight:800;}
+  .st1 .w{font-size:31px;font-weight:700;}
+  .wk .w{font-size:22px;font-weight:400;color:#777;}
+  .loud .w{border-bottom:4px solid var(--red);}
+  .soft .w{border-bottom:2px dotted var(--soft);color:#999;}
+  .fry .w{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:6px;}
+  .top{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 2px);font-size:14px;color:var(--red);font-weight:700;white-space:nowrap;font-family:"Comic Sans MS","Hiragino Maru Gothic ProN",cursive;}
+  .bot{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);font-size:11px;color:#999;white-space:nowrap;}
+  .arr{color:var(--red);font-weight:800;font-size:20px;vertical-align:12px;margin:0 -2px;}
+  .arr.dn{vertical-align:-2px;}
+  .hi{color:var(--red);font-weight:800;font-size:16px;vertical-align:16px;}
+  .pz{display:inline-flex;align-items:center;font-size:12px;color:var(--red);font-weight:700;background:var(--chip);border-radius:999px;padding:3px 9px;margin:0 4px;vertical-align:6px;white-space:nowrap;}
+  .lmeta{display:flex;gap:10px;align-items:center;margin-bottom:14px;}
+  .lnum{font-size:11px;font-weight:700;color:#FFF;background:var(--ink);border-radius:999px;padding:3px 10px;}
+  .lbtn{font-family:inherit;font-size:12px;font-weight:600;border:1.5px solid var(--ink);background:#FFF;border-radius:999px;padding:4px 14px;cursor:pointer;}
+  .lbtn:active{transform:scale(.96);}
+  .ltime{font-size:11px;color:#AAA;}
+  .coach{margin-top:26px;font-size:13px;color:#444;background:#FAF8F4;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;line-height:1.75;}
+  .coach b{color:var(--red);}
+
+  /* legend */
+  h2{font-size:18px;margin:40px 0 12px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:9px 12px;border-bottom:1px solid #EEE;text-align:left;vertical-align:middle;}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#999;}
+  td.sym{font-size:20px;width:130px;}
+  .summary{background:#FAF8F4;border:1px solid #EEE;border-radius:14px;padding:20px 22px;margin-top:26px;}
+  .summary h2{margin:0 0 10px;font-size:16px;}
+  .summary li{font-size:13.5px;margin:0 0 8px 18px;line-height:1.7;}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid #EEE;font-size:11px;color:#999;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">完コピ道場 — 第1号教材</div>
+  <h1>Sales Reel 超分析シート</h1>
+  <p class="lead">58秒・200語・平均207語/分。全単語のピッチ（基本周波数）と音量を実測して作った分析。記号は下の凡例表を見ながら、一緒に微調整していく前提のv1。</p>
+  <div class="metrics"><span>長さ 58.1秒</span><span>200語 / 約207 wpm</span><span>中央ピッチ 226Hz</span><span>ポーズ 9回（0.28-0.50秒）</span><span>実測: Praat (parselmouth)</span></div>
+</header>
+
+<div class="playerbar">
+  <audio id="au" controls src="sales-reel.m4a" onerror="document.querySelectorAll('.playerbar,.lplay').forEach(e=>e.style.display='none');var n=document.createElement('p');n.style.cssText='font-size:12px;color:#8a6d3b;margin:8px 0;';n.textContent='公開版は譜面のみ(音源はローカル/iCloudのGenie Audioで再生)';document.querySelector('.playerbar').before(n);"></audio>
+  <label>速度 <select id="spd"><option value="0.5">0.5x</option><option value="0.7">0.7x</option><option value="0.85">0.85x</option><option value="1" selected>1.0x</option></select></label>
+  <label><input type="checkbox" id="loop"> 行ループ</label>
+</div>
+
+<div id="lines"></div>
+
+<div class="summary">
+  <h2>この話者の型 — 完コピの核心5つ（コーチ総評）</h2>
+  <ol>
+    <li><b>柔らかく高く入って、動詞で打つ。</b>文頭の語はピッチ高め×音量小さめ（例: "People" 61dB）で入り、直後の動詞・否定語で音圧を上げる（"don't" 77dB）。日本人は文頭から強く入りがち——逆。</li>
+    <li><b>リストは3つ・同じメロディで。</b>Young people... / older people... / business owners... は同じ音型の3連。型を揃えるから速くても聞き取れる。</li>
+    <li><b>文末はピッチを床まで落とす（vocal fry）。</b>"sizzle of it"(67Hz)・"bad"(128Hz)・"shut up"(167Hz)。文の終わりを喉の低い擦れ声まで落とし切るのがアメリカ英語の「言い切り」の音。</li>
+    <li><b>push と pull は音量の演技。</b>"Sometimes you push"（保つ）→"sometimes you pull back"（63dBまで引く・ピッチ-113Hz急落）——単語の意味を声でやってみせている。声を大きくする＝pushではなく、<b>引く場所を作るから押す場所が効く</b>。</li>
+    <li><b>最後の一撃は「伸ばして、打つ」。</b>"Slow"は全編最長の0.62秒、"down."は全編最大の82.7dB。締めの2語に最長と最大を両方置いている。</li>
+  </ol>
+</div>
+
+<h2>記号の凡例（ここを一緒に微調整する）</h2>
+<table>
+  <tr><th>記号</th><th>意味</th><th>今の定義（調整可）</th></tr>
+  <tr><td class="sym"><span style="font-size:34px;font-weight:800;">word</span></td><td>第一強勢（文の主役）</td><td>実測で音量+3dB超 or 内容語の核。一番大きく・長く</td></tr>
+  <tr><td class="sym"><span style="font-size:29px;font-weight:700;">word</span></td><td>第二強勢</td><td>立てるが主役ほどではない</td></tr>
+  <tr><td class="sym"><span style="font-size:20px;color:#777;">word</span></td><td>弱形（機能語）</td><td>the/a/of/to/that等。曖昧母音əで素早く。ここで時間を稼ぐから速く聞こえる</td></tr>
+  <tr><td class="sym"><span class="arr">↗</span> / <span class="arr dn">↘</span></td><td>ピッチ上昇 / 下降</td><td>実測スロープ±25Hz以上。↗は続く合図・↘は言い切り</td></tr>
+  <tr><td class="sym"><span class="hi">↑</span></td><td>高く入る</td><td>中央値より15%以上高いピッチで開始</td></tr>
+  <tr><td class="sym" style="font-size:26px;">a‿b</td><td>リンキング（下の弧）</td><td>切らずに1語のように。子音+母音連結・同化・脱落</td></tr>
+  <tr><td class="sym" style="color:var(--red);font-family:cursive;font-size:15px;font-weight:700;">wəɹ</td><td>実際の音（赤・上segment）</td><td>綴りと違う実音。弱形・フラップT・同化をIPA風に</td></tr>
+  <tr><td class="sym"><span style="border-bottom:4px solid var(--red);">word</span></td><td>PUSH（音圧）</td><td>実測+3dB超。息を前に押す。大声とは違う——圧</td></tr>
+  <tr><td class="sym"><span style="border-bottom:2px dotted #B9B9B9;color:#999;">word</span></td><td>PULL（引く）</td><td>実測-4dB below。あえて小さく・聞き手を引き込む</td></tr>
+  <tr><td class="sym"><span style="text-decoration:underline wavy var(--red) 1.5px;">word</span></td><td>vocal fry（喉の擦れ）</td><td>文末でピッチが床（170Hz以下）に落ちる。真似ると一気にネイティブ感</td></tr>
+  <tr><td class="sym"><span class="pz">〳 0.4</span></td><td>ポーズ（秒）</td><td>実測0.25秒以上の沈黙。ここで聞き手が追いつく</td></tr>
+</table>
+
+<footer>
+音源: Instagram Reel Dax5wGigc30（58秒）。個人学習用・一般公開しない。ピッチ/音量はPraat(parselmouth)で0.01秒刻み実測、単語境界はwhisper word-timestamps。分析データ=prosody.json。凡例・記号はChieと微調整中のv1。次段階=リピテーション設計（行→チャンク→オーバーラップ→独り立ちの4段）。
+</footer>
+</div>
+
+<script>
+// tokens: w=word st=stress(2/1/0=weak) hi=high entry up/dn=slope arrows red=実音(上) bot=下注記
+// ln=link to next, loud=push, soft=pull, fry, pz=pause after(sec)
+const LINES=[
+ {s:0.30,e:4.70,coach:"開幕。<b>Sales↑</b>は高く柔らかく（64dB）入り、<b>is</b>で即プッシュ。twenty/eightyのTはフラップ（軽いD音）。<b>conviction↗</b>で上げて終える＝「まだ続くよ」の合図。",
+  t:[{w:"Sales",st:2,hi:1,soft:1,ln:1},{w:"is",st:0,loud:1,red:"z"},{w:"20",st:1,red:"twen(n)y",bot:"フラップT"},{w:"%",st:2,up:1},{w:"the",st:0},{w:"words",st:1,ln:1},{w:"you",st:0,red:"dʒu",bot:"dsがjuと同化"},{w:"say,",st:1,loud:1},{w:"and",st:0,red:"ən"},{w:"80",st:2,up:1,red:"ei(ɾ)y"},{w:"%",st:1},{w:"your",st:0,red:"jɚ"},{w:"confidence",st:2},{w:"and",st:0,red:"ən"},{w:"conviction",st:2,up:1,pz:0.28}]},
+ {s:4.70,e:8.30,coach:"対句。<b>understand you</b>は d+y→dʒ で「アンダスタン<b>ヂュ</b>ー」。前半↗で吊って、後半<b>understood↘</b>で回収。because は bɪkəz に潰す。",
+  t:[{w:"People",st:1,hi:1,soft:1},{w:"don't",st:2,loud:1,dn:1,red:"doun(t)",bot:"tほぼ落ちる"},{w:"buy",st:2,loud:1},{w:"because",st:0,red:"bɪkəz"},{w:"they",st:0},{w:"understand",st:2,ln:1},{w:"you,",st:1,up:1,red:"dʒu",pz:0.12},{w:"they",st:0,loud:1},{w:"buy",st:1,loud:1,dn:1},{w:"because",st:0,red:"bɪkəz"},{w:"they",st:0},{w:"feel",st:2,soft:1},{w:"understood",st:2,up:1,pz:0.24}]},
+ {s:8.30,e:9.70,coach:"3連リストの1本目。<b>Young</b>と<b>dream↘</b>の2点だけ立てる。同じメロディを3回歌う準備。",
+  t:[{w:"Young",st:2},{w:"people",st:1,up:1},{w:"buy",st:1,loud:1,ln:1},{w:"the",st:0},{w:"dream,",st:2,dn:1,pz:0.14}]},
+ {s:9.70,e:11.00,coach:"2本目。まったく同じ型。<b>security↘</b>のリズムは se-CU-ri-ty（第2音節）。",
+  t:[{w:"older",st:1},{w:"people",st:1,up:1},{w:"buy",st:1,loud:1},{w:"security,",st:2,dn:1,bot:"sɪ-KYUR-ə-ti",pz:0.22}]},
+ {s:11.00,e:12.25,coach:"3本目で完結。<b>time↘</b>を一番深く落とす＝リストの終止符。",
+  t:[{w:"business",st:1},{w:"owners",st:1,up:1},{w:"buy",st:1,hi:1},{w:"time,",st:2,dn:1,pz:0.18}]},
+ {s:12.25,e:14.05,coach:"早口ゾーン（この行だけで10語/1.6秒）。<b>need to</b>→「ニー<b>ラ</b>」(niːɾə)。it was their はほぼ潰す。<b>idea↘</b>で落として長めのポーズ——次の対比を立てるため。",
+  t:[{w:"alphas",st:2,up:1},{w:"need",st:1,hi:1,loud:1,dn:1,ln:1},{w:"to",st:0,red:"ɾə",bot:"needa"},{w:"feel",st:1},{w:"like",st:0},{w:"it",st:0},{w:"was",st:0,red:"wəz"},{w:"their",st:1,up:1},{w:"idea,",st:2,dn:1,pz:0.44}]},
+ {s:14.35,e:16.70,coach:"alphasとの対比で<b>betas</b>を強打（80.9dB＝この行が全編2位の音圧）。clear direct game plan は4連打のスタッカート。<b>empowerment↘</b>で-90Hz急落＝段落終了の音。",
+  t:[{w:"betas",st:2,loud:1},{w:"need",st:1,loud:1,ln:1},{w:"a",st:0,red:"ɾə"},{w:"clear",st:1},{w:"direct",st:1,dn:1},{w:"game",st:1},{w:"plan",st:1,up:1},{w:"and",st:0,red:"ən",dn:1},{w:"empowerment",st:2,dn:1,pz:0.34}]},
+ {s:16.90,e:20.30,coach:"数字の対句。<b>they</b>と<b>you</b>に対比ストレス（youを0.34秒引き伸ばす）。「相手80・自分20」を音でも8:2にしている——youのあとを軽く。",
+  t:[{w:"Sales",st:1},{w:"is",st:0,hi:1,loud:1},{w:"80-20,",st:2,dn:1,pz:0.16},{w:"they",st:2,bot:"対比"},{w:"talk",st:1},{w:"80%,",st:2},{w:"you",st:2,dn:1,bot:"対比・伸ばす"},{w:"talk",st:1,dn:1},{w:"20%.",st:2}]},
+ {s:20.30,e:23.10,coach:"格言モード。<b>Whoever</b>を0.6秒かけてゆっくり立ち上げ、asks / questions / controls の3拍で刻む。<b>conversation</b>は流して落とす。",
+  t:[{w:"Whoever",st:2,soft:1,bot:"0.6秒かける"},{w:"asks",st:2,dn:1},{w:"the",st:0},{w:"questions",st:2,up:1},{w:"controls",st:2,dn:1},{w:"the",st:0},{w:"conversation",st:1,pz:0.44}]},
+ {s:23.35,e:25.45,coach:"名フレーズ。steak/sizzleの対比。<b>sizzle of it</b>は一塊「スィズラヴィッ」(ˈsɪzləvɪt)で、<b>ピッチが67Hzまで落ちてfry</b>——完全に喉を鳴らして終わる。ここは真似ポイント。",
+  t:[{w:"Don't",st:2,loud:1},{w:"sell",st:1,hi:1,loud:1,ln:1},{w:"the",st:0,loud:1},{w:"steak,",st:2,pz:0.12},{w:"sell",st:1,loud:1,ln:1},{w:"the",st:0},{w:"sizzle",st:2,dn:1,ln:1},{w:"of",st:0,fry:1,red:"əv",ln:1},{w:"it.",st:0,fry:1,bot:"67Hzまで落下",pz:0.32}]},
+ {s:25.55,e:28.35,coach:"<b>Stop</b>から音圧全開（78dB）。over-educateは「オウヴァ<b>レ</b>ヂュケイト」と繋げる。<b>dance↘</b>で低く着地。",
+  t:[{w:"Stop",st:2,up:1,loud:1},{w:"yapping,",st:2,dn:1,pz:0.28},{w:"don't",st:1,dn:1},{w:"over-",st:1,up:1,ln:1},{w:"educate,",st:2,red:"ˈɛdʒəkeɪt",pz:0.16},{w:"sales",st:1,loud:1},{w:"is",st:0},{w:"a",st:0,dn:1},{w:"dance.",st:2,dn:1}]},
+ {s:28.35,e:30.40,coach:"<b>全編のハイライト。</b>pushは音を保ち、<b>pull back</b>で声量を63dBまで引いてピッチも-113Hz——「引く」を声で実演している。完コピ最重要行。",
+  t:[{w:"Sometimes",st:1},{w:"you",st:0},{w:"push,",st:2,loud:1,bot:"保つ",pz:0.14},{w:"sometimes",st:1},{w:"you",st:0,dn:1},{w:"pull",st:2,soft:1,ln:1},{w:"back.",st:2,soft:1,fry:1,dn:1,bot:"63dBへ引く",pz:0.24}]},
+ {s:30.45,e:33.15,coach:"教科書アメリカ英語の対句。<b>emotion</b>と<b>logic</b>が両極。butは弱く速く。logicの後は僅かに間。",
+  t:[{w:"People",st:1,hi:1,soft:1,dn:1},{w:"buy",st:2,dn:1},{w:"with",st:0,up:1},{w:"emotion",st:2},{w:"but",st:0,loud:1,dn:1,red:"bət"},{w:"justify",st:2},{w:"with",st:0},{w:"logic.",st:2,fry:1,pz:0.40}]},
+ {s:33.35,e:36.05,coach:"高速ゾーン。<b>where they're at</b>は「ウェアゼア<b>ラ</b>ッ」と一塊で、atを強く踏む（79.9dB）。<b>want to</b>→<b>wanna</b>。beは吐息で消える。",
+  t:[{w:"Sell",st:2,loud:1,ln:1},{w:"the",st:0,dn:1,loud:1},{w:"gap",st:2},{w:"between",st:0},{w:"where",st:1,loud:1},{w:"they're",st:0,loud:1,ln:1},{w:"at",st:2,dn:1,loud:1,bot:"踏む"},{w:"versus",st:1,up:1},{w:"where",st:1},{w:"they",st:0},{w:"want",st:1,ln:1,red:"wɑnə",bot:"wanna"},{w:"to",st:0},{w:"be.",st:1,soft:1,dn:1,pz:0.18}]},
+ {s:36.10,e:38.55,coach:"<b>Don't↑</b>で高く入る（280Hz）。fully understandを丁寧に。<b>their problem↘</b>と床へ。",
+  t:[{w:"Don't",st:2,hi:1,soft:1},{w:"pitch",st:2,up:1},{w:"until",st:0,dn:1},{w:"you",st:0},{w:"fully",st:1},{w:"understand",st:2,dn:1},{w:"their",st:0,loud:1},{w:"problem.",st:2,fry:1,pz:0.18}]},
+ {s:38.60,e:39.90,coach:"最短の格言。<b>Make</b>を0.44秒伸ばして重みを出す。themは əm（メイ<b>カ</b>ム）。",
+  t:[{w:"Make",st:2,soft:1,bot:"伸ばす",ln:1},{w:"them",st:0,red:"əm"},{w:"sell",st:1},{w:"themselves.",st:2,pz:0.24}]},
+ {s:40.00,e:41.35,coach:"Push past smoke screens——4語全部内容語のスタッカート。<b>screens↗</b>で上げて次へ繋ぐ。",
+  t:[{w:"Push",st:2,hi:1,soft:1},{w:"past",st:1},{w:"smoke",st:1,dn:1},{w:"screens,",st:2,up:1,pz:0.20}]},
+ {s:41.40,e:43.75,coach:"<b>almost never</b>に音圧。objection'sの'sを忘れない。2回目の<b>objection↘</b>は1回目より低く——同じ単語の音を変える。",
+  t:[{w:"the",st:0,up:1},{w:"first",st:1},{w:"objection's",st:2,loud:1},{w:"almost",st:1,loud:1,dn:1},{w:"never",st:2},{w:"the",st:0},{w:"real",st:1},{w:"objection.",st:2,fry:1,pz:0.24}]},
+ {s:43.80,e:47.45,coach:"<b>bad↘</b>で128Hzまで落としてから、they're proof↗で持ち上げ直す——V字の抑揚。processingとbuying decisionへ畳みかけ、<b>decision</b>はfryで締め。",
+  t:[{w:"Objections",st:2,up:1,loud:1},{w:"aren't",st:1,dn:1,loud:1},{w:"bad,",st:2,dn:1,fry:1,bot:"128Hzへ",pz:0.08},{w:"they're",st:0,soft:1,dn:1},{w:"proof",st:2,up:1,soft:1},{w:"that",st:0,dn:1,red:"ðət"},{w:"someone's",st:1,dn:1},{w:"processing",st:2,up:1},{w:"a",st:0,dn:1},{w:"buying",st:1,loud:1},{w:"decision.",st:2,dn:1,fry:1,pz:0.36}]},
+ {s:47.60,e:49.45,coach:"韻（ground/found）を両方立てる。is where the は弱く速く「イズウェアザ」。<b>found↘</b>で低く決める。",
+  t:[{w:"Common",st:1,up:1},{w:"ground",st:2,dn:1,loud:1},{w:"is",st:0,dn:1},{w:"where",st:0,up:1},{w:"the",st:0,dn:1},{w:"deal",st:1,up:1,soft:1},{w:"is",st:0,up:1,loud:1},{w:"found.",st:2,pz:0.14}]},
+ {s:49.45,e:52.70,coach:"最長文を一息で（3.1秒に16語）。<b>live up to</b>は「リ<b>ヴァ</b>ップ・トゥ」の一塊。that theyはðəðeiと溶かす。<b>become↘</b>で静かに落とす。",
+  t:[{w:"Identity",st:2},{w:"selling",st:1,dn:1,loud:1},{w:"is",st:0},{w:"making",st:1,up:1,soft:1},{w:"the",st:0},{w:"client",st:1},{w:"live",st:2,ln:1},{w:"up",st:1,dn:1,ln:1,red:"vʌp"},{w:"to",st:0,soft:1},{w:"the",st:0,dn:1,soft:1},{w:"person",st:1,up:1},{w:"that",st:0,dn:1,red:"ðət"},{w:"they",st:0},{w:"want",st:1,ln:1,red:"wɑnə"},{w:"to",st:0},{w:"become.",st:2,dn:1,pz:0.34}]},
+ {s:52.90,e:54.55,coach:"劇的な行。price,のあと0.18秒ため、<b>shut up↘</b>を167Hzのfryで吐き捨てる——「黙る」を音で演じる。",
+  t:[{w:"After",st:1,up:1},{w:"you",st:0,hi:1,loud:1,dn:1},{w:"say",st:1},{w:"price,",st:2,pz:0.18},{w:"shut",st:2,dn:1,ln:1},{w:"up.",st:2,dn:1,fry:1,bot:"167Hz・吐き捨て",pz:0.16}]},
+ {s:54.60,e:57.20,coach:"<b>Urgency↑</b>高スタート→isn'tで-221Hzの大落下（全編最大の下げ）。「one spot left」は引用の声（少し平板に）。<b>it's</b>は50dB＝全編で一番小さい音——最後の一撃の直前に最弱を置く。costから立て直す。",
+  t:[{w:"Urgency",st:2,hi:1},{w:"isn't",st:1,dn:1,bot:"-221Hz急落"},{w:"one",st:1,up:1,bot:"引用の声"},{w:"spot",st:1},{w:"left,",st:1,pz:0.14},{w:"it's",st:0,soft:1,bot:"50dB=最弱"},{w:"the",st:0,soft:1},{w:"cost",st:2,dn:1},{w:"of",st:0,dn:1,ln:1,red:"əv"},{w:"an",st:0,ln:1,red:"ən"},{w:"action.",st:2,bot:"=inaction 同音"}]},
+ {s:57.20,e:58.20,coach:"締め。<b>Slow</b>は全編最長の0.62秒（本当にslow downしてみせる）、<b>down.</b>は全編最大の82.7dB。伸ばして、打つ。",
+  t:[{w:"Slow",st:2,up:1,bot:"0.62秒=最長",ln:1},{w:"down.",st:2,loud:1,bot:"82.7dB=最大"}]}
+];
+
+const cont=document.getElementById('lines');
+const au=document.getElementById('au');
+LINES.forEach((L,i)=>{
+  const div=document.createElement('div'); div.className='line';
+  const words=L.t.map((t,j)=>{
+    const cls=['word', t.st===2?'st2':t.st===1?'st1':'wk'];
+    if(t.loud)cls.push('loud'); if(t.soft)cls.push('soft'); if(t.fry)cls.push('fry');
+    const arr=(t.up?'<span class="arr">↗</span>':'')+(t.dn?'<span class="arr dn">↘</span>':'');
+    const hi=t.hi?'<span class="hi">↑</span>':'';
+    const pz=t.pz?`<span class="pz">〳 ${t.pz.toFixed(2)}</span>`:'';
+    return `<span class="${cls.join(' ')}" data-ln="${t.ln?1:0}">${t.red?`<span class="top">${t.red}</span>`:''}<span class="w">${hi}${t.w}${arr}</span>${t.bot?`<span class="bot">${t.bot}</span>`:''}</span>${pz}`;
+  }).join(' ');
+  div.innerHTML=`<div class="lmeta"><span class="lnum">L${i+1}</span><button class="lbtn" data-s="${L.s}" data-e="${L.e}">再生</button><span class="ltime">${L.s.toFixed(1)}–${L.e.toFixed(1)}s</span></div>
+  <div class="lwords">${words}</div><svg class="arcs"></svg><div class="coach">${L.coach}</div>`;
+  cont.appendChild(div);
+});
+
+// draw linking arcs after layout
+function drawArcs(){
+  document.querySelectorAll('.line').forEach(line=>{
+    const svg=line.querySelector('svg.arcs'); svg.innerHTML='';
+    const lr=line.getBoundingClientRect();
+    const ws=[...line.querySelectorAll('.word')];
+    ws.forEach((el,i)=>{
+      if(el.dataset.ln==='1' && ws[i+1]){
+        const a=el.querySelector('.w').getBoundingClientRect();
+        const b=ws[i+1].querySelector('.w').getBoundingClientRect();
+        if(Math.abs(a.bottom-b.bottom)>40) return; // wrapped line
+        const x1=a.right-lr.left-6, x2=b.left-lr.left+6, y=a.bottom-lr.top+4;
+        const mx=(x1+x2)/2, h=12+Math.min(18,(x2-x1)/4);
+        const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+        p.setAttribute('d',`M ${x1} ${y} Q ${mx} ${y+h} ${x2} ${y}`);
+        p.setAttribute('stroke','#D63B2F'); p.setAttribute('stroke-width','2.2'); p.setAttribute('fill','none'); p.setAttribute('stroke-linecap','round');
+        svg.appendChild(p);
+      }
+    });
+  });
+}
+window.addEventListener('load',drawArcs); window.addEventListener('resize',()=>{clearTimeout(window._dt);window._dt=setTimeout(drawArcs,200);});
+
+// per-line playback with loop
+let cur=null;
+document.querySelectorAll('.lbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    cur={s:parseFloat(b.dataset.s), e:parseFloat(b.dataset.e)};
+    au.currentTime=cur.s; au.play();
+  });
+});
+au.addEventListener('timeupdate',()=>{
+  if(cur && au.currentTime>=cur.e){
+    if(document.getElementById('loop').checked){ au.currentTime=cur.s; }
+    else { au.pause(); cur=null; }
+  }
+});
+document.getElementById('spd').addEventListener('change',e=>{ au.playbackRate=parseFloat(e.target.value); });
+</script>
+</body>
+</html>
